@@ -1,0 +1,2160 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Hello, World!</title>
+</head>
+<body>
+  <h1>
+    Hello, World!
+  </h1>
+</body>
+</html><!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OH Store - Marketplace Moçambicano</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .verified-badge {
+            background: linear-gradient(45deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .chat-bubble {
+            max-width: 70%;
+            word-wrap: break-word;
+        }
+        .chat-sent {
+            background: #3b82f6;
+            color: white;
+            margin-left: auto;
+        }
+        .chat-received {
+            background: #f3f4f6;
+            color: #374151;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <h1 class="text-2xl font-bold">OH Store</h1>
+                    <span class="text-sm opacity-90">Inhambane, Moçambique</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="userGreeting" class="hidden">Olá, <span id="userName"></span>!</span>
+                    <button id="loginBtn" class="bg-white text-blue-600 px-4 py-2 rounded-lg font-medium hover:bg-gray-100">Entrar</button>
+                    <button id="registerBtn" class="bg-blue-700 px-4 py-2 rounded-lg font-medium hover:bg-blue-800">Cadastrar</button>
+                    <button id="logoutBtn" class="hidden bg-red-500 px-4 py-2 rounded-lg font-medium hover:bg-red-600">Sair</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4">
+            <div class="flex space-x-8">
+                <button class="nav-btn py-4 px-2 border-b-2 border-blue-600 text-blue-600 font-medium" data-tab="marketplace">🛒 Marketplace</button>
+                <button class="nav-btn py-4 px-2 text-gray-600 hover:text-blue-600" data-tab="produtos">Meus Produtos</button>
+                <button class="nav-btn py-4 px-2 text-gray-600 hover:text-blue-600" data-tab="pagamentos">Pagamentos</button>
+                <button class="nav-btn py-4 px-2 text-gray-600 hover:text-blue-600" data-tab="vendas">Vendas</button>
+                <button class="nav-btn py-4 px-2 text-gray-600 hover:text-blue-600" data-tab="saldo">Saldo</button>
+                <button class="nav-btn py-4 px-2 text-gray-600 hover:text-blue-600" data-tab="saques">Saques</button>
+                <button class="nav-btn py-4 px-2 text-gray-600 hover:text-blue-600" data-tab="afiliados">Afiliados</button>
+                <button class="nav-btn py-4 px-2 text-gray-600 hover:text-blue-600" data-tab="anuncios">Anúncios</button>
+                <button class="nav-btn py-4 px-2 text-gray-600 hover:text-blue-600" data-tab="musicas">Músicas</button>
+                <button class="nav-btn py-4 px-2 text-gray-600 hover:text-blue-600" data-tab="chat">Chat</button>
+                <button class="nav-btn py-4 px-2 text-gray-600 hover:text-blue-600" data-tab="perfil">Perfil</button>
+                <button class="nav-btn py-4 px-2 text-gray-600 hover:text-blue-600" data-tab="suporte">Suporte</button>
+                <button id="adminBtn" class="nav-btn py-4 px-2 text-gray-600 hover:text-blue-600 hidden" data-tab="admin">👑 Admin</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Login Modal -->
+        <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+            <div class="flex items-center justify-center min-h-screen">
+                <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+                    <h2 class="text-2xl font-bold mb-6">Entrar na OH Store</h2>
+                    <form id="loginForm">
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                            <input type="email" id="loginEmail" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="seu@email.com" required>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Senha</label>
+                            <input type="password" id="loginPassword" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="Sua senha" required>
+                        </div>
+                        <div class="flex justify-between">
+                            <button type="button" id="closeLogin" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600">Cancelar</button>
+                            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Entrar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Modal -->
+        <div id="registerModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+            <div class="flex items-center justify-center min-h-screen">
+                <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+                    <h2 class="text-2xl font-bold mb-6">Cadastrar na OH Store</h2>
+                    <form id="registerForm">
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Nome Completo</label>
+                            <input type="text" id="registerName" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="João Silva" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Número de Telefone</label>
+                            <input type="tel" id="registerPhone" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="84XXXXXXX" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                            <input type="email" id="registerEmail" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="seu@email.com" required>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Senha</label>
+                            <input type="password" id="registerPassword" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="Mínimo 6 caracteres" required>
+                        </div>
+                        <div class="flex justify-between">
+                            <button type="button" id="closeRegister" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600">Cancelar</button>
+                            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Cadastrar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- CEO Profile Banner -->
+        <div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white rounded-lg p-6 mb-8">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-blue-600 font-bold text-xl">HG</div>
+                    <div>
+                        <h3 class="text-xl font-bold">Henrique Guambe</h3>
+                        <p class="opacity-90">CEO & Fundador da OH Store</p>
+                        <p class="text-sm opacity-80">909.000 seguidores</p>
+                        <div class="flex items-center space-x-2 mt-2">
+                            <span class="verified-badge">✓ Verificado</span>
+                            <button class="bg-white text-blue-600 px-4 py-1 rounded-full text-sm font-medium hover:bg-gray-100">Seguir</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <button class="bg-gray-400 text-white px-4 py-2 rounded-lg font-medium mb-2 cursor-not-allowed opacity-50" disabled>
+                        📺 Anúncios Indisponíveis
+                    </button>
+                    <p class="text-xs opacity-80">Funcionalidade temporariamente desativada</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ad Modal -->
+        <div id="adModal" class="fixed inset-0 bg-black bg-opacity-90 hidden z-50">
+            <div class="flex items-center justify-center min-h-screen">
+                <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4 text-center">
+                    <h3 class="text-xl font-bold mb-4">Anúncio Patrocinado</h3>
+                    <div class="bg-gray-200 h-40 rounded-lg flex items-center justify-center mb-4">
+                        <p class="text-gray-600">🎬 Reproduzindo Anúncio...</p>
+                    </div>
+                    <div class="mb-4">
+                        <p class="text-lg font-semibold">Tempo restante: <span id="adTimer">15</span>s</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                            <div id="adProgress" class="bg-green-500 h-2 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600">Você receberá 70 MT no M-Pesa: 842288841</p>
+                    <button id="closeAdBtn" class="mt-4 bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 opacity-50 cursor-not-allowed" disabled>
+                        Fechar (aguarde...)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="tabContent">
+            <!-- Marketplace Tab -->
+            <div id="marketplace-tab" class="tab-content">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold mb-4">🛒 OH Store Marketplace</h2>
+                    <p class="text-gray-600 mb-6">Descubra produtos incríveis de vendedores moçambicanos</p>
+                    
+                    <!-- Search and Filter -->
+                    <div class="flex flex-col md:flex-row gap-4 mb-6">
+                        <input type="text" id="searchProducts" class="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="Pesquisar produtos..." onkeyup="filterProducts()">
+                        <select id="categoryFilter" class="px-4 py-2 border rounded-lg focus:outline-none focus:border-blue-500" onchange="filterProducts()">
+                            <option value="">Todas as categorias</option>
+                            <option value="Educação">Educação</option>
+                            <option value="Culinária">Culinária</option>
+                            <option value="Moda">Moda</option>
+                            <option value="Tecnologia">Tecnologia</option>
+                            <option value="Arte">Arte</option>
+                        </select>
+                        <button onclick="filterProducts()" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">Pesquisar</button>
+                    </div>
+                </div>
+                
+                <!-- Featured Products -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-4">✨ Produtos em Destaque</h3>
+                    <div id="featuredProducts" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Products will be loaded here -->
+                    </div>
+                </div>
+                
+                <!-- All Products -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">📦 Todos os Produtos</h3>
+                    <div id="allPublicProducts" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Products will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produtos Tab -->
+            <div id="produtos-tab" class="tab-content hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Meus Produtos</h2>
+                    <button id="addProductBtn" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">+ Adicionar Produto</button>
+                </div>
+                
+                <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="text-center py-12 text-gray-500 col-span-full">
+                        <p class="text-lg">Nenhum produto cadastrado ainda</p>
+                        <p class="text-sm">Clique em "Adicionar Produto" para começar a vender</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagamentos Tab -->
+            <div id="pagamentos-tab" class="tab-content hidden">
+                <h2 class="text-2xl font-bold mb-6">Métodos de Pagamento</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">Configurar Métodos de Recebimento</h3>
+                        <form id="paymentMethodsForm">
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">M-Pesa</label>
+                                <input type="tel" id="mpesaNumber" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="84XXXXXXX">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">E-Mola</label>
+                                <input type="tel" id="emolaNumber" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="87XXXXXXX">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">PayPal</label>
+                                <input type="email" id="paypalEmail" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="seu@paypal.com">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Conta Bancária</label>
+                                <input type="text" id="bankAccount" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="Número da conta">
+                            </div>
+                            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Salvar Métodos</button>
+                        </form>
+                    </div>
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">Métodos Aceitos pela OH Store</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
+                                <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-sm">✓</div>
+                                <span>M-Pesa</span>
+                            </div>
+                            <div class="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
+                                <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-sm">✓</div>
+                                <span>E-Mola</span>
+                            </div>
+                            <div class="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
+                                <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-sm">✓</div>
+                                <span>PayPal</span>
+                            </div>
+                            <div class="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
+                                <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-sm">✓</div>
+                                <span>Conta Bancária</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vendas Tab -->
+            <div id="vendas-tab" class="tab-content hidden">
+                <h2 class="text-2xl font-bold mb-6">Histórico de Vendas</h2>
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="p-6">
+                        <div class="text-center py-12 text-gray-500">
+                            <p class="text-lg">Nenhuma venda realizada ainda</p>
+                            <p class="text-sm">Suas vendas aparecerão aqui quando você começar a vender</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Saldo Tab -->
+            <div id="saldo-tab" class="tab-content hidden">
+                <h2 class="text-2xl font-bold mb-6">Meu Saldo</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white rounded-lg p-6 shadow-md text-center">
+                        <h3 class="text-lg font-semibold text-gray-600 mb-2">Saldo Disponível</h3>
+                        <p class="text-3xl font-bold text-green-600" id="availableBalance">0,00 MT</p>
+                        <p class="text-sm text-gray-500 mt-2">Já descontadas as taxas de 30%</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-6 shadow-md text-center">
+                        <h3 class="text-lg font-semibold text-gray-600 mb-2">Total de Vendas</h3>
+                        <p class="text-3xl font-bold text-blue-600" id="totalSales">0,00 MT</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-6 shadow-md text-center">
+                        <h3 class="text-lg font-semibold text-gray-600 mb-2">Comissões Pagas</h3>
+                        <p class="text-3xl font-bold text-red-600" id="totalCommissions">0,00 MT</p>
+                    </div>
+                </div>
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+                    <p class="text-yellow-800"><strong>Nota:</strong> As comissões de 30% são automaticamente enviadas para:</p>
+                    <p class="text-sm text-yellow-700 mt-1">M-Pesa: 842288841 | E-Mola: 874808574 | Titular: HENRIQUE GUAMBE</p>
+                </div>
+            </div>
+
+            <!-- Saques Tab -->
+            <div id="saques-tab" class="tab-content hidden">
+                <h2 class="text-2xl font-bold mb-6">Solicitar Saque</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">Novo Saque</h3>
+                        <form id="withdrawalForm">
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Valor (1 - 500.000 MT)</label>
+                                <input type="number" id="withdrawAmount" min="1" max="500000" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="Valor em MT" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Método de Recebimento</label>
+                                <select id="withdrawMethod" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                                    <option value="">Selecione o método</option>
+                                    <option value="mpesa">M-Pesa</option>
+                                    <option value="emola">E-Mola</option>
+                                    <option value="paypal">PayPal</option>
+                                    <option value="bank">Conta Bancária</option>
+                                </select>
+                            </div>
+                            <div class="mb-6">
+                                <p class="text-sm text-gray-600">
+                                    <span id="withdrawalTime">Tempo de processamento: Configure seus métodos de pagamento primeiro</span>
+                                </p>
+                            </div>
+                            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 w-full">Solicitar Saque</button>
+                        </form>
+                    </div>
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">Histórico de Saques</h3>
+                        <div class="text-center py-8 text-gray-500">
+                            <p>Nenhum saque solicitado ainda</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Afiliados Tab -->
+            <div id="afiliados-tab" class="tab-content hidden">
+                <h2 class="text-2xl font-bold mb-6">Programa de Afiliados</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">Configurações de Afiliado</h3>
+                        <form id="affiliateForm">
+                            <div class="mb-4">
+                                <label class="flex items-center">
+                                    <input type="checkbox" id="acceptAffiliates" class="mr-2">
+                                    <span>Aceitar afiliados para meus produtos</span>
+                                </label>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Comissão para Afiliados (5% - 30%)</label>
+                                <input type="number" id="affiliateCommission" min="5" max="30" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="15" value="15">
+                                <p class="text-sm text-gray-500 mt-1">Percentual que o afiliado receberá por cada venda</p>
+                            </div>
+                            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Salvar Configurações</button>
+                        </form>
+                        
+                        <div class="mt-6 pt-6 border-t">
+                            <h4 class="font-semibold mb-2">Seu Link de Afiliado</h4>
+                            <div class="bg-gray-100 p-3 rounded-lg">
+                                <code class="text-sm" id="affiliateLink">https://ohstore.mz/aff/SEU_CODIGO</code>
+                            </div>
+                            <button class="mt-2 bg-green-600 text-white px-4 py-1 rounded text-sm hover:bg-green-700" onclick="copyAffiliateLink()">Copiar Link</button>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">Ganhos como Afiliado</h3>
+                        <div class="text-center py-8 text-gray-500">
+                            <p class="text-2xl font-bold text-green-600 mb-2">0,00 MT</p>
+                            <p>Total ganho como afiliado</p>
+                        </div>
+                        <div class="mt-6">
+                            <h4 class="font-semibold mb-2">Configurar Recebimento</h4>
+                            <form id="affiliatePaymentForm">
+                                <div class="mb-4">
+                                    <select id="affiliatePaymentMethod" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500">
+                                        <option value="">Método de recebimento</option>
+                                        <option value="mpesa">M-Pesa</option>
+                                        <option value="emola">E-Mola</option>
+                                        <option value="paypal">PayPal</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 w-full">Salvar</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Anúncios Tab -->
+            <div id="anuncios-tab" class="tab-content hidden">
+                <h2 class="text-2xl font-bold mb-6">Anunciar Produtos</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">Planos de Anúncios</h3>
+                        <div class="space-y-4">
+                            <div class="border border-orange-200 rounded-lg p-4 bg-orange-50">
+                                <h4 class="font-semibold text-orange-800 mb-2">🚀 Anúncio Rápido</h4>
+                                <p class="text-2xl font-bold text-orange-600 mb-2">56 MT</p>
+                                <p class="text-sm text-orange-700 mb-3">Seu produto será exibido no site por 15 segundos para todos os visitantes</p>
+                                <div class="bg-orange-200 text-orange-800 text-xs px-2 py-1 rounded mb-3 inline-block">NOVO! IMPACTO IMEDIATO</div>
+                                <button class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 w-full" onclick="selectAdPlan('quick', 56)">Escolher Plano</button>
+                            </div>
+                            <div class="border border-blue-200 rounded-lg p-4 bg-blue-50">
+                                <h4 class="font-semibold text-blue-800 mb-2">Anúncio Diário</h4>
+                                <p class="text-2xl font-bold text-blue-600 mb-2">100 MT/dia</p>
+                                <p class="text-sm text-blue-700 mb-3">Seu produto será exibido para todos os usuários por 24 horas</p>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 w-full" onclick="selectAdPlan('daily', 100)">Escolher Plano</button>
+                            </div>
+                            <div class="border border-green-200 rounded-lg p-4 bg-green-50">
+                                <h4 class="font-semibold text-green-800 mb-2">Anúncio Mensal</h4>
+                                <p class="text-2xl font-bold text-green-600 mb-2">299 MT/mês</p>
+                                <p class="text-sm text-green-700 mb-3">Seu produto será exibido para todos os usuários por 30 dias</p>
+                                <div class="bg-green-200 text-green-800 text-xs px-2 py-1 rounded mb-3 inline-block">ECONOMIA DE 2.701 MT</div>
+                                <button class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 w-full" onclick="selectAdPlan('monthly', 299)">Escolher Plano</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">Selecionar Produto para Anunciar</h3>
+                        <form id="adProductForm">
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Produto</label>
+                                <select id="adProductSelect" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                                    <option value="">Selecione um produto</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Plano Selecionado</label>
+                                <div id="selectedPlan" class="w-full px-3 py-2 border rounded-lg bg-gray-100">
+                                    Nenhum plano selecionado
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Método de Pagamento</label>
+                                <select id="adPaymentMethod" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                                    <option value="">Selecione o método</option>
+                                    <option value="mpesa">M-Pesa</option>
+                                    <option value="emola">E-Mola</option>
+                                    <option value="paypal">PayPal</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 w-full">Pagar e Anunciar</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 shadow-md">
+                    <h3 class="text-lg font-semibold mb-4">Meus Anúncios Ativos</h3>
+                    <div id="activeAds" class="text-center py-8 text-gray-500">
+                        <p>Nenhum anúncio ativo no momento</p>
+                        <p class="text-sm">Selecione um plano acima para começar a anunciar</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Músicas Tab -->
+            <div id="musicas-tab" class="tab-content hidden">
+                <h2 class="text-2xl font-bold mb-6">🎵 Distribuição Musical</h2>
+                
+                <!-- Service Banner -->
+                <div class="bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg p-6 mb-8">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2">🎤 Divulgue sua Música</h3>
+                            <p class="text-lg mb-2">Distribua sua música em TODAS as plataformas digitais</p>
+                            <p class="text-sm opacity-90">Spotify • Apple Music • YouTube Music • Deezer • Amazon Music • TikTok • Instagram</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold">99 MT</p>
+                            <p class="text-sm opacity-90">Pagamento único</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Upload Form -->
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">📤 Enviar Música</h3>
+                        <form id="musicUploadForm">
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Nome do Artista</label>
+                                <input type="text" id="artistName" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" placeholder="Seu nome artístico" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Título da Música</label>
+                                <input type="text" id="songTitle" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" placeholder="Nome da música" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Gênero Musical</label>
+                                <select id="musicGenre" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" required>
+                                    <option value="">Selecione o gênero</option>
+                                    <option value="afrobeat">Afrobeat</option>
+                                    <option value="kizomba">Kizomba</option>
+                                    <option value="semba">Semba</option>
+                                    <option value="marrabenta">Marrabenta</option>
+                                    <option value="hip-hop">Hip Hop</option>
+                                    <option value="r&b">R&B</option>
+                                    <option value="pop">Pop</option>
+                                    <option value="gospel">Gospel</option>
+                                    <option value="tradicional">Música Tradicional</option>
+                                    <option value="outros">Outros</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Arquivo de Áudio (MP3/WAV)</label>
+                                <input type="file" id="audioFile" accept=".mp3,.wav" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" required>
+                                <p class="text-sm text-gray-500 mt-1">Formatos aceitos: MP3, WAV (máx. 50MB)</p>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Capa do Álbum (Opcional)</label>
+                                <input type="file" id="albumCover" accept="image/*" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500">
+                                <p class="text-sm text-gray-500 mt-1">Recomendado: 3000x3000px, JPG/PNG</p>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Método de Pagamento (99 MT)</label>
+                                <select id="musicPaymentMethod" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" required>
+                                    <option value="">Selecione o método</option>
+                                    <option value="mpesa">M-Pesa: 842288841</option>
+                                    <option value="emola">E-Mola: 874808574</option>
+                                </select>
+                                <p class="text-sm text-gray-500 mt-1">Titular: HENRIQUE GUAMBE</p>
+                            </div>
+                            <div class="mb-6">
+                                <label class="flex items-center">
+                                    <input type="checkbox" id="musicTerms" class="mr-2" required>
+                                    <span class="text-sm">Concordo que possuo os direitos autorais desta música</span>
+                                </label>
+                            </div>
+                            <button type="submit" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 rounded-lg hover:from-purple-700 hover:to-pink-700 w-full font-semibold">
+                                🚀 Distribuir Música - 99 MT
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Platforms & Info -->
+                    <div class="space-y-6">
+                        <div class="bg-white rounded-lg p-6 shadow-md">
+                            <h3 class="text-lg font-semibold mb-4">🌍 Plataformas Incluídas</h3>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="flex items-center space-x-2 p-2 bg-green-50 rounded">
+                                    <span class="text-green-600">🎵</span>
+                                    <span class="text-sm font-medium">Spotify</span>
+                                </div>
+                                <div class="flex items-center space-x-2 p-2 bg-gray-50 rounded">
+                                    <span class="text-gray-600">🍎</span>
+                                    <span class="text-sm font-medium">Apple Music</span>
+                                </div>
+                                <div class="flex items-center space-x-2 p-2 bg-red-50 rounded">
+                                    <span class="text-red-600">📺</span>
+                                    <span class="text-sm font-medium">YouTube Music</span>
+                                </div>
+                                <div class="flex items-center space-x-2 p-2 bg-orange-50 rounded">
+                                    <span class="text-orange-600">🎧</span>
+                                    <span class="text-sm font-medium">Deezer</span>
+                                </div>
+                                <div class="flex items-center space-x-2 p-2 bg-blue-50 rounded">
+                                    <span class="text-blue-600">📦</span>
+                                    <span class="text-sm font-medium">Amazon Music</span>
+                                </div>
+                                <div class="flex items-center space-x-2 p-2 bg-pink-50 rounded">
+                                    <span class="text-pink-600">🎬</span>
+                                    <span class="text-sm font-medium">TikTok</span>
+                                </div>
+                                <div class="flex items-center space-x-2 p-2 bg-purple-50 rounded">
+                                    <span class="text-purple-600">📷</span>
+                                    <span class="text-sm font-medium">Instagram</span>
+                                </div>
+                                <div class="flex items-center space-x-2 p-2 bg-indigo-50 rounded">
+                                    <span class="text-indigo-600">🎵</span>
+                                    <span class="text-sm font-medium">+15 outras</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg p-6 shadow-md">
+                            <h3 class="text-lg font-semibold mb-4">⏱️ Processo de Distribuição</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm">1</div>
+                                    <span class="text-sm">Envie sua música e efetue o pagamento</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm">2</div>
+                                    <span class="text-sm">Análise e aprovação (24-48h)</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm">3</div>
+                                    <span class="text-sm">Distribuição para todas as plataformas</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-sm">✓</div>
+                                    <span class="text-sm">Sua música estará disponível globalmente!</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-yellow-800 mb-2">💰 Royalties</h4>
+                            <p class="text-sm text-yellow-700">Você mantém 100% dos direitos autorais e receberá os royalties diretamente das plataformas de streaming.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submitted Music -->
+                <div class="mt-8 bg-white rounded-lg p-6 shadow-md">
+                    <h3 class="text-lg font-semibold mb-4">🎵 Minhas Músicas Enviadas</h3>
+                    <div id="submittedMusic" class="text-center py-8 text-gray-500">
+                        <p>Nenhuma música enviada ainda</p>
+                        <p class="text-sm">Envie sua primeira música usando o formulário acima</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Tab -->
+            <div id="chat-tab" class="tab-content hidden">
+                <h2 class="text-2xl font-bold mb-6">ChatOH - Conversas</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-lg shadow-md">
+                        <div class="p-4 border-b">
+                            <h3 class="font-semibold">Conversas</h3>
+                        </div>
+                        <div id="chatList" class="p-4">
+                            <div class="text-center py-8 text-gray-500">
+                                <p>Nenhuma conversa ainda</p>
+                                <p class="text-sm">Inicie uma conversa com compradores ou vendedores</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-2 bg-white rounded-lg shadow-md">
+                        <div class="p-4 border-b">
+                            <h3 class="font-semibold">Selecione uma conversa</h3>
+                        </div>
+                        <div id="chatMessages" class="p-4 h-96 overflow-y-auto">
+                            <div class="text-center py-16 text-gray-500">
+                                <p>Selecione uma conversa para começar a chatear</p>
+                            </div>
+                        </div>
+                        <div class="p-4 border-t">
+                            <div class="flex space-x-2">
+                                <input type="text" id="messageInput" class="flex-1 px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="Digite sua mensagem...">
+                                <button id="sendMessage" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Enviar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Perfil Tab -->
+            <div id="perfil-tab" class="tab-content hidden">
+                <h2 class="text-2xl font-bold mb-6">Meu Perfil</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">Informações do Perfil</h3>
+                        <form id="profileForm">
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-gray-700 text-sm font-bold mb-2">Nome</label>
+                                    <input type="text" id="profileName" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="Seu nome completo" required>
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                                    <input type="email" id="profileEmail" class="w-full px-3 py-2 border rounded-lg bg-gray-100" readonly>
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 text-sm font-bold mb-2">Telefone</label>
+                                    <input type="tel" id="profilePhone" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="84XXXXXXX">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 text-sm font-bold mb-2">Localização</label>
+                                    <select id="profileLocation" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500">
+                                        <option value="">Selecione sua província</option>
+                                        <option value="Maputo">Maputo</option>
+                                        <option value="Gaza">Gaza</option>
+                                        <option value="Inhambane">Inhambane</option>
+                                        <option value="Sofala">Sofala</option>
+                                        <option value="Manica">Manica</option>
+                                        <option value="Tete">Tete</option>
+                                        <option value="Zambézia">Zambézia</option>
+                                        <option value="Nampula">Nampula</option>
+                                        <option value="Cabo Delgado">Cabo Delgado</option>
+                                        <option value="Niassa">Niassa</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 w-full">Atualizar Perfil</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">Verificação</h3>
+                        <div class="text-center">
+                            <div id="verificationStatus" class="mb-4">
+                                <div class="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-2">
+                                    <span class="text-gray-500">?</span>
+                                </div>
+                                <p class="text-gray-600">Não verificado</p>
+                            </div>
+                            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+                                <h4 class="font-semibold text-blue-800 mb-2">Selo de Verificação</h4>
+                                <p class="text-sm text-blue-700 mb-3">Obtenha o selo azul de verificação por apenas 36 MT</p>
+                                <p class="text-xs text-blue-600 mb-3">✓ Perfil verificado ✓ Saques em 24h ✓ Maior credibilidade</p>
+                                <button id="verifyAccountBtn" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 text-sm">Verificar por 36 MT</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suporte Tab -->
+            <div id="suporte-tab" class="tab-content hidden">
+                <h2 class="text-2xl font-bold mb-6">Suporte ao Cliente</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">Entre em Contato</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
+                                <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white">📧</div>
+                                <div>
+                                    <p class="font-medium">Email</p>
+                                    <a href="mailto:manoguanbe@gmail.com" class="text-green-600 hover:underline">manoguanbe@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
+                                <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white">📱</div>
+                                <div>
+                                    <p class="font-medium">WhatsApp</p>
+                                    <a href="https://wa.me/258874808574" class="text-green-600 hover:underline">+258 874 808 574</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">Denúncias e Relatórios</h3>
+                        <form id="reportForm">
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Tipo de Denúncia</label>
+                                <select id="reportType" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                                    <option value="">Selecione o tipo</option>
+                                    <option value="fraud">Fraude</option>
+                                    <option value="spam">Spam</option>
+                                    <option value="inappropriate">Conteúdo Inapropriado</option>
+                                    <option value="other">Outro</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Usuário/Produto</label>
+                                <input type="text" id="reportTarget" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="Nome do usuário ou produto">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Descrição</label>
+                                <textarea id="reportDescription" rows="4" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="Descreva o problema..."></textarea>
+                            </div>
+                            <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 w-full">Enviar Denúncia</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Tab -->
+            <div id="admin-tab" class="tab-content hidden">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-purple-600 mb-2">👑 Painel de Administração</h2>
+                    <p class="text-gray-600">Controle total da plataforma OH Store</p>
+                </div>
+                
+                <!-- Admin Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg p-6">
+                        <h3 class="text-lg font-semibold mb-2">👥 Usuários Totais</h3>
+                        <p class="text-3xl font-bold" id="totalUsers">0</p>
+                    </div>
+                    <div class="bg-gradient-to-r from-green-500 to-green-600 text-white rounded-lg p-6">
+                        <h3 class="text-lg font-semibold mb-2">📦 Produtos Ativos</h3>
+                        <p class="text-3xl font-bold" id="totalProducts">0</p>
+                    </div>
+                    <div class="bg-gradient-to-r from-purple-500 to-purple-600 text-white rounded-lg p-6">
+                        <h3 class="text-lg font-semibold mb-2">💰 Receita Total</h3>
+                        <p class="text-3xl font-bold" id="totalRevenue">0 MT</p>
+                    </div>
+                    <div class="bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-lg p-6">
+                        <h3 class="text-lg font-semibold mb-2">🎵 Músicas Enviadas</h3>
+                        <p class="text-3xl font-bold" id="totalMusic">0</p>
+                    </div>
+                </div>
+                
+                <!-- Admin Actions -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- User Management -->
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">👥 Gerenciar Usuários</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                <span>Usuários Verificados</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" id="verifiedUsers">0</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                <span>Usuários Pendentes</span>
+                                <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-sm" id="pendingUsers">0</span>
+                            </div>
+                            <button onclick="viewAllUsers()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 w-full">Ver Todos os Usuários</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Management -->
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">📦 Gerenciar Produtos</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                <span>Produtos Aprovados</span>
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm" id="approvedProducts">0</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                <span>Aguardando Aprovação</span>
+                                <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded text-sm" id="pendingProducts">0</span>
+                            </div>
+                            <button onclick="moderateProducts()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 w-full">Moderar Produtos</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Financial Overview -->
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">💰 Visão Financeira</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                <span>Comissões Recebidas (30%)</span>
+                                <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm" id="totalCommissions">0 MT</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                <span>Verificações Vendidas</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm" id="verificationsCount">0</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                <span>Distribuições Musicais</span>
+                                <span class="bg-pink-100 text-pink-800 px-2 py-1 rounded text-sm" id="musicDistributions">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- System Controls -->
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">⚙️ Controles do Sistema</h3>
+                        <div class="space-y-3">
+                            <button onclick="adminSuspendUser()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 w-full">🚫 Suspender Usuário</button>
+                            <button onclick="adminModerateContent()" class="bg-yellow-600 text-white px-4 py-2 rounded-lg hover:bg-yellow-700 w-full">⚠️ Moderar Conteúdo</button>
+                            <button onclick="adminApproveProducts()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 w-full">✅ Aprovar Produtos</button>
+                            <button onclick="adminGenerateReports()" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 w-full">📊 Relatórios Detalhados</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Activity -->
+                <div class="mt-8 bg-white rounded-lg p-6 shadow-md">
+                    <h3 class="text-lg font-semibold mb-4">📈 Atividade Recente</h3>
+                    <div id="recentActivity" class="space-y-3">
+                        <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded">
+                            <span class="text-green-600">✅</span>
+                            <span class="text-sm">Novo usuário registrado: João Silva</span>
+                            <span class="text-xs text-gray-500 ml-auto">há 2 min</span>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded">
+                            <span class="text-blue-600">💰</span>
+                            <span class="text-sm">Venda realizada: Curso de Marketing - 2.500 MT</span>
+                            <span class="text-xs text-gray-500 ml-auto">há 5 min</span>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded">
+                            <span class="text-purple-600">🎵</span>
+                            <span class="text-sm">Nova música enviada para distribuição</span>
+                            <span class="text-xs text-gray-500 ml-auto">há 10 min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Product Modal -->
+        <div id="addProductModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+            <div class="flex items-center justify-center min-h-screen p-4">
+                <div class="bg-white rounded-lg p-8 max-w-2xl w-full max-h-screen overflow-y-auto">
+                    <h2 class="text-2xl font-bold mb-6">Adicionar Produto</h2>
+                    <form id="addProductForm">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Nome do Produto</label>
+                                <input type="text" id="productName" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="Ex: Curso de Marketing Digital" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Preço (1 - 500.000 MT)</label>
+                                <input type="number" id="productPrice" min="1" max="500000" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="1500" required>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Tipo de Produto</label>
+                            <select id="productType" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                                <option value="">Selecione o tipo</option>
+                                <option value="physical">Produto Físico</option>
+                                <option value="digital">Produto Digital</option>
+                                <option value="course">Curso Online</option>
+                                <option value="ebook">E-book</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Descrição</label>
+                            <textarea id="productDescription" rows="4" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="Descreva seu produto..."></textarea>
+                        </div>
+                        <div class="mb-4" id="physicalProductOptions" style="display: none;">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Fotos do Produto</label>
+                            <input type="file" id="productImages" multiple accept="image/*" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500">
+                            <p class="text-sm text-gray-500 mt-1">Você pode adicionar várias fotos</p>
+                        </div>
+                        <div class="mb-4" id="digitalProductOptions" style="display: none;">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Arquivo Digital</label>
+                            <input type="file" id="digitalFile" accept=".pdf,.mp4,.avi,.mov,.zip,.rar" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500">
+                            <p class="text-sm text-gray-500 mt-1">Formatos aceitos: PDF, vídeos, arquivos compactados</p>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Entrega</label>
+                            <select id="deliveryMethod" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500">
+                                <option value="email">Por Email</option>
+                                <option value="whatsapp">Por WhatsApp</option>
+                                <option value="both">Email e WhatsApp</option>
+                            </select>
+                        </div>
+                        <div class="flex justify-between">
+                            <button type="button" id="closeAddProduct" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600">Cancelar</button>
+                            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Adicionar Produto</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-16">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2024 OH Store - Marketplace Moçambicano</p>
+            <p class="text-sm text-gray-400 mt-2">CEO: Henrique Guambe | Inhambane, Moçambique</p>
+        </div>
+    </footer>
+
+    <script>
+        // Global state
+        let currentUser = null;
+        let products = [];
+        let sales = [];
+        let balance = 0;
+        let isVerified = false;
+        let selectedAdPlan = null;
+        let activeAds = [];
+        let adTimer = null;
+        let submittedSongs = [];
+        let allUsers = [];
+        let allProducts = [];
+        let allSales = [];
+        let isAdmin = false;
+        
+        // Public marketplace data
+        let publicProducts = [
+            {
+                id: 1,
+                name: "Curso Completo de Marketing Digital",
+                price: 2500,
+                seller: "João Marketing",
+                description: "Aprenda marketing digital do zero ao avançado",
+                category: "Educação",
+                image: "📚"
+            },
+            {
+                id: 2,
+                name: "E-book: Receitas Moçambicanas",
+                price: 150,
+                seller: "Chef Maria",
+                description: "50 receitas tradicionais de Moçambique",
+                category: "Culinária",
+                image: "🍽️"
+            },
+            {
+                id: 3,
+                name: "Capulana Tradicional Premium",
+                price: 800,
+                seller: "Artesanato Moz",
+                description: "Capulana 100% algodão com padrões tradicionais",
+                category: "Moda",
+                image: "👗"
+            }
+        ];
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        function initializeApp() {
+            // Create default demo user for everyone
+            currentUser = {
+                name: 'Usuário OH Store',
+                email: 'usuario@ohstore.mz',
+                phone: '84XXXXXXX',
+                verified: false
+            };
+            
+            // Load saved data
+            loadUserData();
+            
+            // Event listeners
+            setupEventListeners();
+            
+            // Show default tab
+            showTab('marketplace');
+            loadPublicProducts();
+            
+            // Update UI for logged in state
+            updateUIForLoggedInUser();
+            
+            // Add some demo balance
+            balance = 5000;
+            document.getElementById('availableBalance').textContent = '5.000,00 MT';
+        }
+
+        function setupEventListeners() {
+            // Auth buttons
+            document.getElementById('loginBtn').addEventListener('click', () => showModal('loginModal'));
+            document.getElementById('registerBtn').addEventListener('click', () => showModal('registerModal'));
+            document.getElementById('logoutBtn').addEventListener('click', logout);
+            
+            // Modal close buttons
+            document.getElementById('closeLogin').addEventListener('click', () => hideModal('loginModal'));
+            document.getElementById('closeRegister').addEventListener('click', () => hideModal('registerModal'));
+            document.getElementById('closeAddProduct').addEventListener('click', () => hideModal('addProductModal'));
+            
+            // Forms
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('registerForm').addEventListener('submit', handleRegister);
+            document.getElementById('addProductForm').addEventListener('submit', handleAddProduct);
+            document.getElementById('paymentMethodsForm').addEventListener('submit', handlePaymentMethods);
+            document.getElementById('withdrawalForm').addEventListener('submit', handleWithdrawal);
+            document.getElementById('affiliateForm').addEventListener('submit', handleAffiliateSettings);
+            document.getElementById('affiliatePaymentForm').addEventListener('submit', handleAffiliatePayment);
+            document.getElementById('profileForm').addEventListener('submit', handleProfileUpdate);
+            document.getElementById('reportForm').addEventListener('submit', handleReport);
+            document.getElementById('adProductForm').addEventListener('submit', handleAdPurchase);
+            document.getElementById('musicUploadForm').addEventListener('submit', handleMusicUpload);
+            
+            // Ad buttons (disabled)
+            // document.getElementById('watchAdBtn').addEventListener('click', startAdWatch);
+            document.getElementById('closeAdBtn').addEventListener('click', closeAd);
+            
+            // Navigation - All tabs accessible to everyone
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const tab = e.target.getAttribute('data-tab');
+                    showTab(tab);
+                });
+            });
+            
+            // Product modal
+            document.getElementById('addProductBtn').addEventListener('click', () => showModal('addProductModal'));
+            document.getElementById('productType').addEventListener('change', handleProductTypeChange);
+            
+            // Verification
+            document.getElementById('verifyAccountBtn').addEventListener('click', handleVerification);
+            
+            // Chat functionality
+            document.getElementById('sendMessage').addEventListener('click', handleSendMessage);
+            document.getElementById('messageInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    handleSendMessage();
+                }
+            });
+        }
+
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+
+        function hideModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.remove('hidden');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('border-blue-600', 'text-blue-600');
+                btn.classList.add('text-gray-600');
+            });
+            
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('border-blue-600', 'text-blue-600');
+            document.querySelector(`[data-tab="${tabName}"]`).classList.remove('text-gray-600');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Check if admin login
+            if (email === 'manoguanbe@gmail.com') {
+                isAdmin = true;
+                currentUser = {
+                    name: 'Henrique Guambe',
+                    email: email,
+                    phone: '874808574',
+                    verified: true,
+                    isAdmin: true
+                };
+                showNotification('🎉 Bem-vindo, Administrador! Acesso total concedido.', 'success');
+            } else {
+                currentUser = {
+                    name: 'João Silva',
+                    email: email,
+                    phone: '84XXXXXXX',
+                    verified: false
+                };
+                showNotification('Login realizado com sucesso!', 'success');
+            }
+            
+            updateUIForLoggedInUser();
+            hideModal('loginModal');
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const phone = document.getElementById('registerPhone').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            // Simulate registration
+            currentUser = {
+                name: name,
+                email: email,
+                phone: phone,
+                verified: false
+            };
+            
+            updateUIForLoggedInUser();
+            hideModal('registerModal');
+            showNotification('Cadastro realizado com sucesso!', 'success');
+        }
+
+        function logout() {
+            currentUser = null;
+            updateUIForLoggedOutUser();
+            showNotification('Logout realizado com sucesso!', 'info');
+        }
+
+        function updateUIForLoggedInUser() {
+            document.getElementById('loginBtn').classList.add('hidden');
+            document.getElementById('registerBtn').classList.add('hidden');
+            document.getElementById('logoutBtn').classList.remove('hidden');
+            document.getElementById('userGreeting').classList.remove('hidden');
+            document.getElementById('userName').textContent = currentUser.name;
+            
+            // Show admin button if admin
+            if (isAdmin) {
+                document.getElementById('adminBtn').classList.remove('hidden');
+                updateAdminStats();
+            }
+            
+            // Update profile fields
+            document.getElementById('profileName').value = currentUser.name;
+            document.getElementById('profileEmail').value = currentUser.email;
+            document.getElementById('profilePhone').value = currentUser.phone;
+            
+            updateVerificationStatus();
+            loadPublicProducts();
+        }
+
+        function updateUIForLoggedOutUser() {
+            document.getElementById('loginBtn').classList.remove('hidden');
+            document.getElementById('registerBtn').classList.remove('hidden');
+            document.getElementById('logoutBtn').classList.add('hidden');
+            document.getElementById('userGreeting').classList.add('hidden');
+        }
+
+        function handleAddProduct(e) {
+            e.preventDefault();
+            
+            const product = {
+                id: Date.now(),
+                name: document.getElementById('productName').value,
+                price: parseFloat(document.getElementById('productPrice').value),
+                type: document.getElementById('productType').value,
+                description: document.getElementById('productDescription').value,
+                deliveryMethod: document.getElementById('deliveryMethod').value,
+                link: `https://ohstore.mz/product/${Date.now()}`,
+                affiliateLink: `https://ohstore.mz/aff/${currentUser.email.split('@')[0]}/${Date.now()}`
+            };
+            
+            products.push(product);
+            updateProductsDisplay();
+            hideModal('addProductModal');
+            document.getElementById('addProductForm').reset();
+            showNotification('Produto adicionado com sucesso!', 'success');
+        }
+
+        function updateProductsDisplay() {
+            const grid = document.getElementById('productsGrid');
+            
+            if (products.length === 0) {
+                grid.innerHTML = `
+                    <div class="text-center py-12 text-gray-500 col-span-full">
+                        <p class="text-lg">Nenhum produto cadastrado ainda</p>
+                        <p class="text-sm">Clique em "Adicionar Produto" para começar a vender</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = products.map(product => `
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="font-semibold text-lg mb-2">${product.name}</h3>
+                    <p class="text-2xl font-bold text-blue-600 mb-2">${product.price.toLocaleString()} MT</p>
+                    <p class="text-gray-600 text-sm mb-4">${product.description}</p>
+                    <div class="space-y-2">
+                        <div class="bg-gray-100 p-2 rounded text-xs">
+                            <strong>Link do Produto:</strong><br>
+                            <code>${product.link}</code>
+                        </div>
+                        <div class="bg-blue-50 p-2 rounded text-xs">
+                            <strong>Link de Afiliado:</strong><br>
+                            <code>${product.affiliateLink}</code>
+                        </div>
+                    </div>
+                    <div class="flex space-x-2 mt-4">
+                        <button class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700" onclick="copyProductLink('${product.link}')">Copiar Link</button>
+                        <button class="bg-red-600 text-white px-3 py-1 rounded text-sm hover:bg-red-700" onclick="removeProduct(${product.id})">Remover</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function copyProductLink(link) {
+            navigator.clipboard.writeText(link);
+            showNotification('Link copiado!', 'success');
+        }
+
+        function copyAffiliateLink() {
+            const link = document.getElementById('affiliateLink').textContent;
+            navigator.clipboard.writeText(link);
+            showNotification('Link de afiliado copiado!', 'success');
+        }
+
+        function removeProduct(id) {
+            products = products.filter(p => p.id !== id);
+            updateProductsDisplay();
+            showNotification('Produto removido', 'info');
+        }
+
+        function handleProductTypeChange(e) {
+            const type = e.target.value;
+            const physicalOptions = document.getElementById('physicalProductOptions');
+            const digitalOptions = document.getElementById('digitalProductOptions');
+            
+            if (type === 'physical') {
+                physicalOptions.style.display = 'block';
+                digitalOptions.style.display = 'none';
+            } else if (['digital', 'course', 'ebook'].includes(type)) {
+                physicalOptions.style.display = 'none';
+                digitalOptions.style.display = 'block';
+            } else {
+                physicalOptions.style.display = 'none';
+                digitalOptions.style.display = 'none';
+            }
+        }
+
+        function handlePaymentMethods(e) {
+            e.preventDefault();
+            
+            showNotification('Métodos de pagamento salvos com sucesso!', 'success');
+            updateWithdrawalTime();
+        }
+
+        function updateWithdrawalTime() {
+            const timeElement = document.getElementById('withdrawalTime');
+            if (currentUser && currentUser.verified) {
+                timeElement.textContent = 'Tempo de processamento: 24 horas (Conta Verificada)';
+            } else {
+                timeElement.textContent = 'Tempo de processamento: 48 horas (Conta Não Verificada)';
+            }
+        }
+
+        function handleWithdrawal(e) {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById('withdrawAmount').value);
+            const method = document.getElementById('withdrawMethod').value;
+            
+            if (amount > balance) {
+                showNotification('Saldo insuficiente. Saldo atual: ' + balance.toLocaleString() + ' MT', 'error');
+                return;
+            }
+            
+            // Update balance
+            balance -= amount;
+            document.getElementById('availableBalance').textContent = balance.toLocaleString() + ',00 MT';
+            
+            showNotification(`Saque de ${amount.toLocaleString()} MT solicitado via ${method}. Processamento em 24-48h.`, 'success');
+            document.getElementById('withdrawalForm').reset();
+        }
+
+        function handleAffiliateSettings(e) {
+            e.preventDefault();
+            
+            const acceptAffiliates = document.getElementById('acceptAffiliates').checked;
+            const commission = document.getElementById('affiliateCommission').value;
+            
+            // Update affiliate link
+            const affiliateCode = currentUser.email.split('@')[0];
+            document.getElementById('affiliateLink').textContent = `https://ohstore.mz/aff/${affiliateCode}`;
+            
+            showNotification(`Configurações salvas! ${acceptAffiliates ? 'Aceitando' : 'Não aceitando'} afiliados com ${commission}% de comissão.`, 'success');
+        }
+
+        function handleAffiliatePayment(e) {
+            e.preventDefault();
+            
+            const paymentMethod = document.getElementById('affiliatePaymentMethod').value;
+            
+            if (!paymentMethod) {
+                showNotification('Selecione um método de recebimento', 'error');
+                return;
+            }
+            
+            showNotification(`Método de recebimento configurado: ${paymentMethod}`, 'success');
+        }
+
+        function handleProfileUpdate(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('profileName').value;
+            const phone = document.getElementById('profilePhone').value;
+            const location = document.getElementById('profileLocation').value;
+            
+            // Update current user data
+            if (currentUser) {
+                currentUser.name = name;
+                currentUser.phone = phone;
+                currentUser.location = location;
+                
+                // Update greeting
+                document.getElementById('userName').textContent = name;
+                
+                showNotification('Perfil atualizado com sucesso!', 'success');
+            }
+        }
+
+        function handleVerification(e) {
+            e.preventDefault();
+            
+            // Simulate payment process
+            showNotification('Processando pagamento de 36 MT...', 'info');
+            
+            setTimeout(() => {
+                currentUser.verified = true;
+                updateVerificationStatus();
+                updateWithdrawalTime();
+                showNotification('Conta verificada com sucesso! Selo azul ativado.', 'success');
+            }, 2000);
+        }
+
+        function updateVerificationStatus() {
+            const statusDiv = document.getElementById('verificationStatus');
+            const verifyBtn = document.getElementById('verifyAccountBtn');
+            
+            if (currentUser && currentUser.verified) {
+                statusDiv.innerHTML = `
+                    <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-2">
+                        <span class="text-white text-xl">✓</span>
+                    </div>
+                    <p class="text-blue-600 font-semibold">Conta Verificada</p>
+                    <span class="verified-badge mt-2">✓ Verificado</span>
+                `;
+                verifyBtn.style.display = 'none';
+            }
+        }
+
+        function handleReport(e) {
+            e.preventDefault();
+            showNotification('Denúncia enviada. Analisaremos em breve.', 'success');
+            document.getElementById('reportForm').reset();
+        }
+
+        function selectAdPlan(type, price) {
+            selectedAdPlan = { type, price };
+            let planText;
+            if (type === 'quick') {
+                planText = `Anúncio Rápido (15s) - ${price} MT`;
+            } else if (type === 'daily') {
+                planText = `Anúncio Diário - ${price} MT`;
+            } else {
+                planText = `Anúncio Mensal - ${price} MT`;
+            }
+            document.getElementById('selectedPlan').textContent = planText;
+            updateAdProductSelect();
+        }
+
+        function updateAdProductSelect() {
+            const select = document.getElementById('adProductSelect');
+            select.innerHTML = '<option value="">Selecione um produto</option>';
+            
+            products.forEach(product => {
+                const option = document.createElement('option');
+                option.value = product.id;
+                option.textContent = `${product.name} - ${product.price.toLocaleString()} MT`;
+                select.appendChild(option);
+            });
+        }
+
+        function handleAdPurchase(e) {
+            e.preventDefault();
+            
+            if (!selectedAdPlan) {
+                showNotification('Selecione um plano de anúncio primeiro', 'error');
+                return;
+            }
+            
+            const productId = document.getElementById('adProductSelect').value;
+            const paymentMethod = document.getElementById('adPaymentMethod').value;
+            
+            if (!productId || !paymentMethod) {
+                showNotification('Preencha todos os campos', 'error');
+                return;
+            }
+            
+            const product = products.find(p => p.id == productId);
+            let duration;
+            if (selectedAdPlan.type === 'quick') {
+                duration = 15 * 1000; // 15 segundos
+            } else if (selectedAdPlan.type === 'daily') {
+                duration = 24 * 60 * 60 * 1000; // 24 horas
+            } else {
+                duration = 30 * 24 * 60 * 60 * 1000; // 30 dias
+            }
+            
+            const ad = {
+                id: Date.now(),
+                product: product,
+                plan: selectedAdPlan,
+                paymentMethod: paymentMethod,
+                startDate: new Date(),
+                endDate: new Date(Date.now() + duration),
+                active: true
+            };
+            
+            activeAds.push(ad);
+            updateActiveAdsDisplay();
+            
+            showNotification(`Anúncio ativado! Produto "${product.name}" será exibido para todos os usuários.`, 'success');
+            document.getElementById('adProductForm').reset();
+            document.getElementById('selectedPlan').textContent = 'Nenhum plano selecionado';
+            selectedAdPlan = null;
+        }
+
+        function updateActiveAdsDisplay() {
+            const container = document.getElementById('activeAds');
+            
+            if (activeAds.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-gray-500">
+                        <p>Nenhum anúncio ativo no momento</p>
+                        <p class="text-sm">Selecione um plano acima para começar a anunciar</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = activeAds.map(ad => {
+                let planName;
+                if (ad.plan.type === 'quick') {
+                    planName = 'Rápido (15s)';
+                } else if (ad.plan.type === 'daily') {
+                    planName = 'Diário';
+                } else {
+                    planName = 'Mensal';
+                }
+                
+                return `
+                    <div class="border rounded-lg p-4 mb-4">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-semibold">${ad.product.name}</h4>
+                                <p class="text-sm text-gray-600">Plano: ${planName} - ${ad.plan.price} MT</p>
+                                <p class="text-sm text-gray-600">Expira em: ${ad.endDate.toLocaleDateString()} ${ad.plan.type === 'quick' ? ad.endDate.toLocaleTimeString() : ''}</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">Ativo</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function startAdWatch() {
+            showModal('adModal');
+            let timeLeft = 15;
+            document.getElementById('adTimer').textContent = timeLeft;
+            document.getElementById('adProgress').style.width = '0%';
+            document.getElementById('closeAdBtn').disabled = true;
+            document.getElementById('closeAdBtn').classList.add('opacity-50', 'cursor-not-allowed');
+            
+            adTimer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('adTimer').textContent = timeLeft;
+                document.getElementById('adProgress').style.width = ((15 - timeLeft) / 15 * 100) + '%';
+                
+                if (timeLeft <= 0) {
+                    clearInterval(adTimer);
+                    document.getElementById('closeAdBtn').disabled = false;
+                    document.getElementById('closeAdBtn').classList.remove('opacity-50', 'cursor-not-allowed');
+                    document.getElementById('closeAdBtn').textContent = 'Receber 70 MT';
+                    document.getElementById('closeAdBtn').classList.remove('bg-gray-500', 'hover:bg-gray-600');
+                    document.getElementById('closeAdBtn').classList.add('bg-green-500', 'hover:bg-green-600');
+                }
+            }, 1000);
+        }
+
+        function closeAd() {
+            if (adTimer) {
+                clearInterval(adTimer);
+                adTimer = null;
+            }
+            
+            hideModal('adModal');
+            
+            // Reset button
+            document.getElementById('closeAdBtn').textContent = 'Fechar (aguarde...)';
+            document.getElementById('closeAdBtn').classList.remove('bg-green-500', 'hover:bg-green-600');
+            document.getElementById('closeAdBtn').classList.add('bg-gray-500', 'hover:bg-gray-600');
+            
+            // Simulate payment
+            showNotification('70 MT enviados para M-Pesa: 842288841', 'success');
+        }
+
+        function handleMusicUpload(e) {
+            e.preventDefault();
+            
+            const artistName = document.getElementById('artistName').value;
+            const songTitle = document.getElementById('songTitle').value;
+            const musicGenre = document.getElementById('musicGenre').value;
+            const audioFile = document.getElementById('audioFile').files[0];
+            const albumCover = document.getElementById('albumCover').files[0];
+            const paymentMethod = document.getElementById('musicPaymentMethod').value;
+            const termsAccepted = document.getElementById('musicTerms').checked;
+            
+            if (!termsAccepted) {
+                showNotification('Você deve concordar com os termos de direitos autorais', 'error');
+                return;
+            }
+            
+            if (!audioFile) {
+                showNotification('Selecione um arquivo de áudio', 'error');
+                return;
+            }
+            
+            // Simulate file size check
+            if (audioFile.size > 50 * 1024 * 1024) { // 50MB
+                showNotification('Arquivo muito grande. Máximo 50MB permitido.', 'error');
+                return;
+            }
+            
+            const song = {
+                id: Date.now(),
+                artistName: artistName,
+                songTitle: songTitle,
+                genre: musicGenre,
+                audioFileName: audioFile.name,
+                coverFileName: albumCover ? albumCover.name : null,
+                paymentMethod: paymentMethod,
+                submissionDate: new Date(),
+                status: 'Em Análise',
+                platforms: ['Spotify', 'Apple Music', 'YouTube Music', 'Deezer', 'Amazon Music', 'TikTok', 'Instagram']
+            };
+            
+            submittedSongs.push(song);
+            updateSubmittedMusicDisplay();
+            
+            // Reset form
+            document.getElementById('musicUploadForm').reset();
+            
+            showNotification(`Música "${songTitle}" enviada com sucesso! Pagamento de 99 MT processado via ${paymentMethod.includes('mpesa') ? 'M-Pesa' : 'E-Mola'}.`, 'success');
+            
+            // Simulate approval process
+            setTimeout(() => {
+                song.status = 'Aprovada - Distribuindo';
+                updateSubmittedMusicDisplay();
+                showNotification(`Sua música "${songTitle}" foi aprovada e está sendo distribuída!`, 'success');
+                
+                setTimeout(() => {
+                    song.status = 'Disponível em todas as plataformas';
+                    updateSubmittedMusicDisplay();
+                    showNotification(`🎉 Sua música "${songTitle}" já está disponível em todas as plataformas!`, 'success');
+                }, 5000);
+            }, 3000);
+        }
+        
+        function updateSubmittedMusicDisplay() {
+            const container = document.getElementById('submittedMusic');
+            
+            if (submittedSongs.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-gray-500">
+                        <p>Nenhuma música enviada ainda</p>
+                        <p class="text-sm">Envie sua primeira música usando o formulário acima</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = submittedSongs.map(song => {
+                const statusColors = {
+                    'Em Análise': 'bg-yellow-100 text-yellow-800',
+                    'Aprovada - Distribuindo': 'bg-blue-100 text-blue-800',
+                    'Disponível em todas as plataformas': 'bg-green-100 text-green-800'
+                };
+                
+                return `
+                    <div class="border rounded-lg p-4 mb-4">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h4 class="font-semibold text-lg">${song.songTitle}</h4>
+                                <p class="text-gray-600">por ${song.artistName}</p>
+                                <p class="text-sm text-gray-500">Gênero: ${song.genre} • Enviado em ${song.submissionDate.toLocaleDateString()}</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-sm ${statusColors[song.status]}">${song.status}</span>
+                        </div>
+                        <div class="mb-3">
+                            <p class="text-sm font-medium mb-2">Plataformas de distribuição:</p>
+                            <div class="flex flex-wrap gap-2">
+                                ${song.platforms.map(platform => `
+                                    <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">${platform}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div class="text-sm text-gray-600">
+                            <p>📁 Arquivo: ${song.audioFileName}</p>
+                            ${song.coverFileName ? `<p>🖼️ Capa: ${song.coverFileName}</p>` : ''}
+                            <p>💳 Pagamento: 99 MT via ${song.paymentMethod.includes('mpesa') ? 'M-Pesa' : 'E-Mola'}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function showNotification(message, type = 'info') {
+            const colors = {
+                success: 'bg-green-500',
+                error: 'bg-red-500',
+                info: 'bg-blue-500'
+            };
+            
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 ${colors[type]} text-white px-6 py-3 rounded-lg shadow-lg z-50`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        function loadUserData() {
+            // Simulate loading saved data
+            updateWithdrawalTime();
+        }
+
+        function loadPublicProducts(filteredProducts = null) {
+            const productsToShow = filteredProducts || publicProducts;
+            
+            // Load featured products
+            const featuredContainer = document.getElementById('featuredProducts');
+            const allProductsContainer = document.getElementById('allPublicProducts');
+            
+            // Featured products (first 3)
+            featuredContainer.innerHTML = productsToShow.slice(0, 3).map(product => `
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow cursor-pointer" onclick="viewProduct(${product.id})">
+                    <div class="p-6">
+                        <div class="text-4xl mb-4 text-center">${product.image}</div>
+                        <h3 class="font-semibold text-lg mb-2">${product.name}</h3>
+                        <p class="text-gray-600 text-sm mb-3">${product.description}</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-2xl font-bold text-blue-600">${product.price.toLocaleString()} MT</span>
+                            <span class="text-sm text-gray-500">por ${product.seller}</span>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700" onclick="event.stopPropagation(); buyProduct(${product.id})">Comprar</button>
+                            <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300" onclick="event.stopPropagation(); viewProduct(${product.id})">Ver Detalhes</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // All products
+            allProductsContainer.innerHTML = productsToShow.map(product => `
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow cursor-pointer" onclick="viewProduct(${product.id})">
+                    <div class="p-4">
+                        <div class="text-3xl mb-3 text-center">${product.image}</div>
+                        <h3 class="font-semibold mb-2">${product.name}</h3>
+                        <p class="text-gray-600 text-xs mb-2">${product.description.substring(0, 50)}...</p>
+                        <div class="mb-3">
+                            <span class="text-lg font-bold text-blue-600">${product.price.toLocaleString()} MT</span>
+                            <p class="text-xs text-gray-500">por ${product.seller}</p>
+                        </div>
+                        <button class="w-full bg-blue-600 text-white px-3 py-2 rounded text-sm hover:bg-blue-700" onclick="event.stopPropagation(); buyProduct(${product.id})">Comprar</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Show no results message if filtered and empty
+            if (filteredProducts && filteredProducts.length === 0) {
+                allProductsContainer.innerHTML = `
+                    <div class="col-span-full text-center py-12 text-gray-500">
+                        <p class="text-lg">Nenhum produto encontrado</p>
+                        <p class="text-sm">Tente ajustar os filtros de pesquisa</p>
+                    </div>
+                `;
+                featuredContainer.innerHTML = `
+                    <div class="col-span-full text-center py-12 text-gray-500">
+                        <p class="text-lg">Nenhum produto em destaque encontrado</p>
+                    </div>
+                `;
+            }
+        }
+
+        function filterProducts() {
+            const searchTerm = document.getElementById('searchProducts').value.toLowerCase();
+            const selectedCategory = document.getElementById('categoryFilter').value;
+            
+            let filteredProducts = publicProducts.filter(product => {
+                const matchesSearch = product.name.toLowerCase().includes(searchTerm) || 
+                                    product.description.toLowerCase().includes(searchTerm) ||
+                                    product.seller.toLowerCase().includes(searchTerm);
+                
+                const matchesCategory = !selectedCategory || product.category === selectedCategory;
+                
+                return matchesSearch && matchesCategory;
+            });
+            
+            loadPublicProducts(filteredProducts);
+            
+            // Show search results notification
+            if (searchTerm || selectedCategory) {
+                const resultCount = filteredProducts.length;
+                showNotification(`${resultCount} produto(s) encontrado(s)`, 'info');
+            }
+        }
+
+        function buyProduct(productId) {
+            const product = publicProducts.find(p => p.id === productId);
+            
+            // Show purchase modal
+            showPurchaseModal(product);
+        }
+
+        function viewProduct(productId) {
+            const product = publicProducts.find(p => p.id === productId);
+            showProductModal(product);
+        }
+
+        function showPurchaseModal(product) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4';
+            modal.innerHTML = `
+                <div class="bg-white rounded-lg p-8 max-w-md w-full">
+                    <h2 class="text-2xl font-bold mb-4">Finalizar Compra</h2>
+                    <div class="mb-6">
+                        <div class="text-4xl text-center mb-4">${product.image}</div>
+                        <h3 class="font-semibold text-lg mb-2">${product.name}</h3>
+                        <p class="text-gray-600 mb-4">${product.description}</p>
+                        <p class="text-2xl font-bold text-blue-600 mb-4">${product.price.toLocaleString()} MT</p>
+                    </div>
+                    <form id="purchaseForm">
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Método de Pagamento</label>
+                            <select id="purchasePaymentMethod" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                                <option value="">Selecione o método</option>
+                                <option value="mpesa">M-Pesa</option>
+                                <option value="emola">E-Mola</option>
+                                <option value="paypal">PayPal</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Seu Email para Entrega</label>
+                            <input type="email" id="purchaseEmail" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="seu@email.com" required>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Número de Telefone</label>
+                            <input type="tel" id="purchasePhone" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="84XXXXXXX" required>
+                        </div>
+                        <div class="flex space-x-4">
+                            <button type="button" onclick="closePurchaseModal()" class="flex-1 bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600">Cancelar</button>
+                            <button type="submit" class="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Comprar Agora</button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Handle purchase form
+            modal.querySelector('#purchaseForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const paymentMethod = document.getElementById('purchasePaymentMethod').value;
+                const email = document.getElementById('purchaseEmail').value;
+                const phone = document.getElementById('purchasePhone').value;
+                
+                // Simulate purchase process
+                showNotification('Processando pagamento...', 'info');
+                
+                setTimeout(() => {
+                    // Add to sales
+                    const commission = product.price * 0.3;
+                    const netAmount = product.price - commission;
+                    
+                    sales.push({
+                        id: Date.now(),
+                        productName: product.name,
+                        amount: product.price,
+                        commission: commission,
+                        netAmount: netAmount,
+                        buyerEmail: email,
+                        buyerPhone: phone,
+                        paymentMethod: paymentMethod,
+                        date: new Date()
+                    });
+                    
+                    balance += netAmount;
+                    updateBalanceDisplay();
+                    updateSalesDisplay();
+                    
+                    closePurchaseModal();
+                    showNotification(`Compra realizada com sucesso! Produto "${product.name}" será enviado para ${email}`, 'success');
+                    
+                    // Send to seller's account (30% commission to OH Store)
+                    showNotification(`Vendedor receberá ${netAmount.toLocaleString()} MT (70% do valor)`, 'info');
+                }, 2000);
+            });
+        }
+
+        function showProductModal(product) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4';
+            modal.innerHTML = `
+                <div class="bg-white rounded-lg p-8 max-w-2xl w-full max-h-screen overflow-y-auto">
+                    <div class="flex justify-between items-start mb-6">
+                        <h2 class="text-2xl font-bold">Detalhes do Produto</h2>
+                        <button onclick="closeProductModal()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <div class="text-6xl text-center mb-4 bg-gray-100 rounded-lg py-8">${product.image}</div>
+                            <div class="text-center">
+                                <button onclick="showPurchaseModal(${JSON.stringify(product).replace(/"/g, '&quot;')})" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 w-full font-semibold">
+                                    Comprar por ${product.price.toLocaleString()} MT
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-4">${product.name}</h3>
+                            <p class="text-gray-600 mb-4">${product.description}</p>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span class="font-medium">Preço:</span>
+                                    <span class="text-xl font-bold text-blue-600">${product.price.toLocaleString()} MT</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="font-medium">Vendedor:</span>
+                                    <span>${product.seller}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="font-medium">Categoria:</span>
+                                    <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">${product.category}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="font-medium">Entrega:</span>
+                                    <span>Digital (Email/WhatsApp)</span>
+                                </div>
+                            </div>
+                            <div class="mt-6 p-4 bg-green-50 rounded-lg">
+                                <h4 class="font-semibold text-green-800 mb-2">✅ Garantias</h4>
+                                <ul class="text-sm text-green-700 space-y-1">
+                                    <li>• Entrega imediata após pagamento</li>
+                                    <li>• Suporte do vendedor incluído</li>
+                                    <li>• Proteção ao comprador OH Store</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+
+        function closePurchaseModal() {
+            const modal = document.querySelector('.fixed.inset-0.bg-black.bg-opacity-50');
+            if (modal) modal.remove();
+        }
+
+        function closeProductModal() {
+            const modal = document.querySelector('.fixed.inset-0.bg-black.bg-opacity-50');
+            if (modal) modal.remove();
+        }
+
+        function updateBalanceDisplay() {
+            document.getElementById('availableBalance').textContent = balance.toLocaleString() + ',00 MT';
+            document.getElementById('totalSales').textContent = sales.reduce((sum, sale) => sum + sale.amount, 0).toLocaleString() + ',00 MT';
+            document.getElementById('totalCommissions').textContent = sales.reduce((sum, sale) => sum + sale.commission, 0).toLocaleString() + ',00 MT';
+        }
+
+        function updateSalesDisplay() {
+            const salesContainer = document.querySelector('#vendas-tab .bg-white');
+            
+            if (sales.length === 0) {
+                salesContainer.innerHTML = `
+                    <div class="p-6">
+                        <div class="text-center py-12 text-gray-500">
+                            <p class="text-lg">Nenhuma venda realizada ainda</p>
+                            <p class="text-sm">Suas vendas aparecerão aqui quando você começar a vender</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            salesContainer.innerHTML = `
+                <div class="p-6">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-left py-3">Produto</th>
+                                    <th class="text-left py-3">Comprador</th>
+                                    <th class="text-left py-3">Valor</th>
+                                    <th class="text-left py-3">Comissão OH</th>
+                                    <th class="text-left py-3">Seu Ganho</th>
+                                    <th class="text-left py-3">Data</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${sales.map(sale => `
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="py-3">${sale.productName}</td>
+                                        <td class="py-3">${sale.buyerEmail}</td>
+                                        <td class="py-3 font-semibold">${sale.amount.toLocaleString()} MT</td>
+                                        <td class="py-3 text-red-600">-${sale.commission.toLocaleString()} MT</td>
+                                        <td class="py-3 text-green-600 font-semibold">+${sale.netAmount.toLocaleString()} MT</td>
+                                        <td class="py-3 text-sm text-gray-500">${sale.date.toLocaleDateString()}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateAdminStats() {
+            // Simulate admin statistics
+            document.getElementById('totalUsers').textContent = '1,247';
+            document.getElementById('totalProducts').textContent = publicProducts.length + products.length;
+            document.getElementById('totalRevenue').textContent = '45,230 MT';
+            document.getElementById('totalMusic').textContent = submittedSongs.length;
+            
+            document.getElementById('verifiedUsers').textContent = '892';
+            document.getElementById('pendingUsers').textContent = '355';
+            document.getElementById('approvedProducts').textContent = publicProducts.length;
+            document.getElementById('pendingProducts').textContent = '12';
+            
+            document.getElementById('totalCommissions').textContent = '13,569 MT';
+            document.getElementById('verificationsCount').textContent = '156';
+            document.getElementById('musicDistributions').textContent = submittedSongs.length;
+        }
+
+        function handleSendMessage() {
+            const messageInput = document.getElementById('messageInput');
+            const message = messageInput.value.trim();
+            
+            if (!message) return;
+            
+            // Add message to chat
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex justify-end">
+                        <div class="chat-bubble chat-sent rounded-lg px-4 py-2">
+                            <p class="text-sm">${message}</p>
+                            <p class="text-xs opacity-75 mt-1">${new Date().toLocaleTimeString()}</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-start">
+                        <div class="chat-bubble chat-received rounded-lg px-4 py-2">
+                            <p class="text-sm">Obrigado pela sua mensagem! Nossa equipe responderá em breve.</p>
+                            <p class="text-xs opacity-75 mt-1">${new Date().toLocaleTimeString()}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Clear input
+            messageInput.value = '';
+            
+            // Update chat list
+            const chatList = document.getElementById('chatList');
+            chatList.innerHTML = `
+                <div class="p-3 border-b hover:bg-gray-50 cursor-pointer">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-semibold">
+                            OH
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-medium">Suporte OH Store</h4>
+                            <p class="text-sm text-gray-600">Obrigado pela sua mensagem!</p>
+                        </div>
+                        <div class="text-xs text-gray-500">agora</div>
+                    </div>
+                </div>
+            `;
+            
+            showNotification('Mensagem enviada com sucesso!', 'success');
+        }
+
+        // Simulate some sales data for demo
+        function simulateSale(amount) {
+            const commission = amount * 0.3;
+            const netAmount = amount - commission;
+            
+            sales.push({
+                id: Date.now(),
+                amount: amount,
+                commission: commission,
+                netAmount: netAmount,
+                date: new Date()
+            });
+            
+            balance += netAmount;
+            
+            // Update display
+            document.getElementById('availableBalance').textContent = balance.toLocaleString() + ',00 MT';
+            document.getElementById('totalSales').textContent = sales.reduce((sum, sale) => sum + sale.amount, 0).toLocaleString() + ',00 MT';
+            document.getElementById('totalCommissions').textContent = sales.reduce((sum, sale) => sum + sale.commission, 0).toLocaleString() + ',00 MT';
+        }
+
+        // Admin functions
+        function adminSuspendUser() {
+            if (!isAdmin) {
+                showNotification('Acesso negado. Apenas administradores.', 'error');
+                return;
+            }
+            
+            const userEmail = prompt('Digite o email do usuário para suspender:');
+            if (userEmail) {
+                showNotification(`Usuário ${userEmail} foi suspenso temporariamente.`, 'success');
+            }
+        }
+
+        function adminModerateContent() {
+            if (!isAdmin) {
+                showNotification('Acesso negado. Apenas administradores.', 'error');
+                return;
+            }
+            
+            showNotification('Moderação de conteúdo iniciada. 3 produtos removidos por violação de políticas.', 'success');
+        }
+
+        function adminApproveProducts() {
+            if (!isAdmin) {
+                showNotification('Acesso negado. Apenas administradores.', 'error');
+                return;
+            }
+            
+            showNotification('12 produtos aprovados e publicados no marketplace.', 'success');
+            updateAdminStats();
+        }
+
+        function adminGenerateReports() {
+            if (!isAdmin) {
+                showNotification('Acesso negado. Apenas administradores.', 'error');
+                return;
+            }
+            
+            const reportData = {
+                totalUsers: 1247,
+                totalSales: 45230,
+                totalCommissions: 13569,
+                topSellingCategory: 'Educação',
+                averageOrderValue: 1850
+            };
+            
+            showNotification('Relatório gerado com sucesso! Dados enviados por email.', 'success');
+            console.log('Admin Report:', reportData);
+        }
+
+        function viewAllUsers() {
+            if (!isAdmin) {
+                showNotification('Acesso negado. Apenas administradores.', 'error');
+                return;
+            }
+            
+            showNotification('Exibindo lista de todos os usuários registrados na plataforma.', 'info');
+        }
+
+        function moderateProducts() {
+            if (!isAdmin) {
+                showNotification('Acesso negado. Apenas administradores.', 'error');
+                return;
+            }
+            
+            showNotification('Abrindo painel de moderação de produtos. 12 produtos aguardando aprovação.', 'info');
+        }
+
+        // Demo: Add a sample sale after 5 seconds
+        setTimeout(() => {
+            simulateSale(1500);
+            showNotification('Parabéns! Você fez uma venda de 1.500 MT', 'success');
+        }, 5000);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9803a3a520524ec2',t:'MTc1ODA2MDA1My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
